@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwakar.In | Build Your Dream Web/App/IoT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --dark-bg: #040712;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--dark-bg); color: var(--text); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Background Animation */
+        .bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #1e293b, transparent);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; position: fixed; width: 100%; top: 0;
+            background: rgba(4, 7, 18, 0.85); backdrop-filter: blur(15px); z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: 1px; color: var(--primary); }
+        
+        /* Nav Links Styling */
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Hamburger Styles (Hidden on Desktop) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 10px;
+            transition: 0.4s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 0 10%;
+        }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+        .gradient-text { background: linear-gradient(to right, #00d2ff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-content p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto 40px; }
+
+        /* Buttons */
+        .btn { padding: 14px 35px; border-radius: 12px; text-decoration: none; font-weight: 700; transition: 0.4s; display: inline-block; cursor: pointer; border: none; }
+        .btn-main { background: var(--primary); color: #000; box-shadow: 0 0 20px rgba(0, 210, 255, 0.4); }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(0, 210, 255, 0.6); }
+        .btn-outline { border: 1px solid var(--border); color: white; margin-left: 15px; }
+
+        /* Sections */
+        .section { padding: 120px 8%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 10px; }
+        
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .glass-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            padding: 40px; border-radius: 24px; transition: 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .glass-card:hover { border-color: var(--primary); background: rgba(255,255,255,0.05); transform: translateY(-10px); }
+        .glass-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 25px; display: block; }
+        .glass-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .glass-card p { color: #94a3b8; font-size: 0.95rem; }
+
+        /* Process & Contact */
+        .process-steps { display: flex; justify-content: space-between; gap: 20px; text-align: center; }
+        .step { flex: 1; }
+        .step-num { width: 40px; height: 40px; background: var(--primary); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; margin: 0 auto 20px; }
+
+        .contact-container {
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px;
+            background: var(--card-bg); padding: 60px; border-radius: 30px; border: 1px solid var(--border);
+        }
+        .contact-info h2 { font-size: 3rem; line-height: 1.2; margin-bottom: 25px; }
+        .contact-links { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
+        .contact-link { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; transition: 0.3s; }
+        .contact-link:hover { color: var(--primary); }
+        .contact-link i { color: var(--primary); width: 20px; text-align: center; }
+
+        input, select, textarea {
+            width: 100%; padding: 18px; background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+            border-radius: 12px; color: white; margin-bottom: 20px; font-size: 1rem;
+        }
+        option { background: var(--dark-bg); color: white; }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed; bottom: 40px; right: 40px; background: #25d366;
+            width: 65px; height: 65px; border-radius: 20px; display: flex;
+            align-items: center; justify-content: center; font-size: 32px;
+            color: white; z-index: 1000; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+        }
+
+        footer { text-align: center; padding: 60px 8%; border-top: 1px solid var(--border); }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-socials a { color: var(--text); font-size: 1.5rem; transition: 0.3s; opacity: 0.6; }
+
+        /* --- MOBILE & TABLET STYLES --- */
+        @media (max-width: 1024px) {
+            .hamburger { display: flex; }
+            
+            nav ul {
+                position: fixed; top: 0; right: -100%; height: 100vh; width: 75%;
+                background: rgba(4, 7, 18, 0.98); backdrop-filter: blur(20px);
+                flex-direction: column; align-items: center; justify-content: center;
+                transition: 0.5s; z-index: 1000;
+            }
+            nav ul.active { right: 0; }
+            nav ul li a { font-size: 1.5rem; }
+
+            .bento-grid, .contact-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 3rem; }
+            .process-steps { flex-direction: column; gap: 40px; }
+            .btn-outline { margin-left: 0; margin-top: 15px; width: 100%; }
+            .btn-main { width: 100%; }
+        }
+
+        /* Hamburger Animation */
+        .hamburger.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo">DIWAKAR.IN</div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="#home" onclick="closeMenu()">Home</a></li>
+            <li><a href="#services" onclick="closeMenu()">Services</a></li>
+            <li><a href="#process" onclick="closeMenu()">Process</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Hire Me</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span style="color: var(--primary); font-weight: 600; letter-spacing: 2px;">AVAILABLE FOR FREELANCE</span>
+            <h1>Engineering <span class="gradient-text">Future-Ready</span> Digital Assets</h1>
+            <p>Full-Stack Developer & IoT Engineer based in India. Specialized in high-end web architecture and hardware-software integration.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-main">Start a Project</a>
+                <a href="#services" class="btn btn-outline">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Our Expertise</h2>
+            <p style="color: #94a3b8;">High-quality solutions tailored for your business needs.</p>
+        </div>
+        <div class="bento-grid">
+            <div class="glass-card">
+                <i class="fas fa-terminal"></i>
+                <h3>Web Applications</h3>
+                <p>Enterprise-grade web apps built with React.js & Node.js. Fast, secure, and SEO friendly.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>App Development</h3>
+                <p>Custom Android and iOS mobile applications with seamless user experience.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-microchip"></i>
+                <h3>IoT & Automation</h3>
+                <p>Custom Arduino coding and hardware design for smart home or industrial automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section" style="background: rgba(255,255,255,0.01);">
+        <div class="section-header">
+            <h2>Development Process</h2>
+        </div>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Discovery</h4>
+                <p>In-depth discussion about your goals.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Design</h4>
+                <p>Modern UI/UX and system architecture.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Build</h4>
+                <p>Coding with precision and speed.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Launch</h4>
+                <p>Testing and going live on the web.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Ready to <br><span class="gradient-text">Level Up</span>?</h2>
+                <div class="contact-links">
+                    <a href="mailto:contactdibakarpayun287@gmail.com" class="contact-link"><i class="fas fa-envelope"></i> dibakarpayun287@gmail.com</a>
+                    <a href="https://instagram.com/_diwakarpaayun_" target="_blank" class="contact-link"><i class="fab fa-instagram"></i> @_diwakarpaayun_</a>
+                    <a href="https://youtube.com/@dibakarproject1" target="_blank" class="contact-link"><i class="fab fa-youtube"></i> _diwakarpaayun_</a>
+                    <div class="contact-link"><i class="fas fa-map-marker-alt"></i> Assam, India</div>
+                </div>
+            </div>
+            <div class="form-container">
+                <form id="portfolioForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <select required>
+                        <option value="">Project Category</option>
+                        <option value="hotel">Website</option>
+                        <option value="servezy">App</option>
+                        <option value="arduino">Arduino / IoT Project</option>
+                    </select>
+                    <textarea rows="5" placeholder="Tell me about your project requirements..."></textarea>
+                    <button type="submit" class="btn btn-main" style="width: 100%;">Submit Proposal</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/9954165980" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p style="opacity: 0.5;">&copy; 2026 DIWAKAR.IN </p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }
+
+        // Form Submit
+        document.getElementById('portfolioForm').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Success! Your project inquiry has been received.");
+        };
+    </script>
+</body>
+</html>
